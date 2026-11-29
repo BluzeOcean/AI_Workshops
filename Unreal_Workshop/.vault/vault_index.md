@@ -45,7 +45,14 @@ row, and opens only that entry. **Never read the vault end to end** — grep it 
 | active | [`lessons/2026-11-26-the-linker-cannot-overwrite-a-loaded-module-dll.md`](lessons/2026-11-26-the-linker-cannot-overwrite-a-loaded-module-dll.md) | LNK1104 on the module DLL because the editor has it open — and the scratch-copy build that verifies the link without closing the editor |
 | active | [`lessons/2026-11-26-uht-rejects-a-uproperty-of-an-unreflected-type.md`](lessons/2026-11-26-uht-rejects-a-uproperty-of-an-unreflected-type.md) | Two UHT errors wearing C++ error's clothes: a `UPROPERTY` of a plain struct, and a `UFUNCTION` parameter that shadows a base-class member |
 
-**34 entries.** Folder charters (`decisions/README.md`, `lessons/README.md`, and the rest)
+| active | [`lessons/2026-11-29-a-nested-components-parent-is-not-remapped-into-a-blueprint.md`](lessons/2026-11-29-a-nested-components-parent-is-not-remapped-into-a-blueprint.md) | A component's child component is not remapped into a Blueprint instance — "Template Mismatch during attachment", and why the fix is to store no parent at all |
+| active | [`lessons/2026-11-29-a-pawn-has-no-root-component.md`](lessons/2026-11-29-a-pawn-has-no-root-component.md) | APawn creates no root component — "none of them were set as the actor's RootComponent", and the guard that hides it |
+| active | [`lessons/2026-11-29-git-bash-mangles-an-unreal-content-path.md`](lessons/2026-11-29-git-bash-mangles-an-unreal-content-path.md) | A `/Game/...` argument becomes `C:/Program Files/Git/Game/...` — `MSYS_NO_PATHCONV=1`, or use PowerShell |
+| active | [`lessons/2026-11-29-a-git-ignore-pattern-can-swallow-a-folder-you-own.md`](lessons/2026-11-29-a-git-ignore-pattern-can-swallow-a-folder-you-own.md) | `Build/` in `.gitignore` also matches `Tools/build/` — git ignores case-insensitively on Windows, so anchor the engine's folders to the root |
+| active | [`model-notes/2026-11-29-the-unreal-python-api-in-ue-5-9.md`](model-notes/2026-11-29-the-unreal-python-api-in-ue-5-9.md) | The names that moved in 5.9 — `BlueprintEditorLibrary`, `GetAssets`, `get_blueprint_parent_class`, and the class-flags API Python does not have |
+| active | [`workflows/2026-11-29-run-the-game-headlessly-for-a-fixed-time.md`](workflows/2026-11-29-run-the-game-headlessly-for-a-fixed-time.md) | The known-good command for proving a game runs — `-game -benchmark -seconds=N`, and the startup noise that is not your error |
+
+**40 entries.** Folder charters (`decisions/README.md`, `lessons/README.md`, and the rest)
 are **not** entries — they say how a folder is written, not what is known.
 
 The `skills` have their own index: `.skills/skill_catalog.md`. The two indexes together are

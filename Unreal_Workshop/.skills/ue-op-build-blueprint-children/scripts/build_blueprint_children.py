@@ -147,7 +147,12 @@ def save(bp):
 # ------------------------------------------------------------------ the work
 
 def build_child(entry):
-    """Makes the Blueprint child of one native class, if it is not there."""
+    """Makes the Blueprint child of one native class, if it is not there.
+
+    Returns (blueprint, created). An asset that already existed is NOT
+    re-saved: a re-save marks the package dirty and rewrites bytes that did
+    not need rewriting, which turns a no-op run into a diff.
+    """
     name = entry["name"]
     folder = entry["folder"]
     parent_path = entry["parent"]
@@ -158,14 +163,14 @@ def build_child(entry):
         bp = unreal.load_asset(full_path)
         if bp is not None:
             log("%s already exists" % full_path)
-            return bp
+            return bp, False
         warn("%s exists but will not load" % full_path)
-        return None
+        return None, False
 
     parent = unreal.load_class(None, parent_path)
     if parent is None:
         step("create %s" % full_path, False, "parent class not found: %s" % parent_path)
-        return None
+        return None, False
 
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", parent)
@@ -174,10 +179,10 @@ def build_child(entry):
         name, folder, unreal.Blueprint, factory)
     if bp is None:
         step("create %s" % full_path, False, "create_asset returned None")
-        return None
+        return None, False
 
     step("create %s" % full_path, True, "child of %s" % parent_path)
-    return bp
+    return bp, True
 
 
 def wire_slots(spec, made):
@@ -198,6 +203,7 @@ def wire_slots(spec, made):
         return
 
     expected = {}
+    wrote_anything = False
     for prop, target_path in (game_mode_spec.get("slots") or {}).items():
         target = unreal.load_asset(target_path)
         if target is None:
@@ -213,6 +219,18 @@ def wire_slots(spec, made):
             step("slot %s" % prop, False, "no CDO")
             continue
 
+        # Only write what is not already right. A write of the same value
+        # still marks the package dirty, and a dirty package is rewritten on
+        # save - so a run that had nothing to do would leave a diff.
+        try:
+            current = cdo.get_editor_property(prop)
+        except Exception:
+            current = None
+        if current == target_class:
+            step("slot %s -> %s" % (prop, target_path), True, "already set")
+            expected[prop] = target_class
+            continue
+
         try:
             cdo.set_editor_property(prop, target_class)
         except Exception as exc:
@@ -220,9 +238,11 @@ def wire_slots(spec, made):
             continue
 
         expected[prop] = target_class
+        wrote_anything = True
         step("slot %s -> %s" % (prop, target_path), True, "written")
 
-    compile_blueprint(bp)
+    if wrote_anything:
+        compile_blueprint(bp)
 
     cdo = class_defaults(bp)
     if cdo is not None:
@@ -234,7 +254,8 @@ def wire_slots(spec, made):
                 continue
             step("verify %s" % prop, current == target_class, str(current))
 
-    save(bp)
+    if wrote_anything:
+        save(bp)
 
 
 def set_level_override(spec):
@@ -274,13 +295,29 @@ def set_level_override(spec):
         step("level override", False, "no WorldSettings in the level")
         return
 
+    current = settings.get_editor_property("default_game_mode")
+    if current == target_class:
+        step("level override -> %s" % game_mode_path, True, "already set")
+        return
+
     settings.set_editor_property("default_game_mode", target_class)
     current = settings.get_editor_property("default_game_mode")
     if current != target_class:
         warn("level override did not take (read back %s)" % current)
         return
 
-    saved = unreal.EditorAssetLibrary.save_asset(level_path, False)
+    # The open level is saved through the LEVEL editor, not through the asset
+    # library: a level is a package with an open editor window behind it.
+    saved = False
+    try:
+        saved = bool(unreal.EditorLevelLibrary.save_current_level())
+    except Exception as exc:
+        warn("save_current_level said: %s" % exc)
+    if not saved:
+        try:
+            saved = bool(unreal.EditorAssetLibrary.save_asset(level_path, False))
+        except Exception as exc:
+            warn("save_asset said: %s" % exc)
     step("level override -> %s" % game_mode_path, bool(saved),
          "%s saved" % level_path if saved else "save failed")
 
@@ -296,11 +333,14 @@ def main():
             spec = json.load(f)
 
         made = {}
+        created = []
         for entry in spec.get("children") or []:
-            bp = build_child(entry)
+            bp, was_created = build_child(entry)
             if bp is None:
                 continue
             made["%s/%s" % (entry["folder"], entry["name"])] = bp
+            if was_created:
+                created.append(bp)
 
             parent = bp.get_blueprint_parent_class()
             step("%s's parent" % entry["name"],
@@ -309,7 +349,9 @@ def main():
 
         wire_slots(spec, made)
 
-        for bp in made.values():
+        # Only the children this run CREATED are compiled and saved. An asset
+        # that was already there is left exactly as it was.
+        for bp in created:
             compile_blueprint(bp)
             save(bp)
 

@@ -25,6 +25,7 @@ Naming: every folder is `ue-op-<verb-noun>` — see the convention in
 |---|---|---|
 | [`ue-op-inspect-blueprint`](ue-op-inspect-blueprint/SKILL.md) | Reads a blueprint's structure — graphs, components, variables, parent class | You need to know what a blueprint already is before changing it |
 | [`ue-op-create-blueprint`](ue-op-create-blueprint/SKILL.md) | Creates a blueprint — a child of an existing one, or from a base class | A new blueprint asset is needed |
+| [`ue-op-build-blueprint-children`](ue-op-build-blueprint-children/SKILL.md) | Builds a set of blueprint children from native classes and wires a game mode's class slots to them, headlessly, from a script | A project needs its abstract C++ classes turned into blueprint children, and there is no editor open |
 | [`ue-op-add-component`](ue-op-add-component/SKILL.md) | Adds or configures a component — spring arm, camera, mesh | The blueprint needs a part it does not have |
 | [`ue-op-wire-graph`](ue-op-wire-graph/SKILL.md) | Creates, connects or deletes blueprint graph nodes | The logic, not the assets, is the job |
 | [`ue-op-fix-compile-error`](ue-op-fix-compile-error/SKILL.md) | Recovers a blueprint that will not compile, or an editor wedged behind the modal | A blueprint is broken and the editor is blocked |
