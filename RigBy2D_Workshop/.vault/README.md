@@ -1,8 +1,9 @@
-# `.vault/` — the RigBy2D memory bank
+# `.vault/` — the Rigby2D memory bank
 
 This folder is **not** a cache, **not** an output directory, and **not** a diary of what
-agents did. It is the durable, **RigBy2D-specific** memory of this workspace: the facts
-that would make the next agent working on RigBy2D faster, or stop it repeating a failure.
+agents did. It is the durable memory of the applications this workshop drives — Rigby2D,
+See-Through, and the 2D rigging pipeline that spans them: the facts that would make the
+next agent faster, or stop it repeating a failure.
 
 > **The rule:** if a lesson cost time, money, or a wrong delivery, it belongs in
 > `.vault/`. If it is a repeatable *procedure*, it belongs in `.skills/`. If it is a
@@ -29,7 +30,7 @@ That test rules out, in one stroke:
 |---|---|
 | `decisions/` | Decisions taken for this workspace (scope, conventions, ownership). Each records the date and the reason, so a later agent can see *why* and can challenge it. |
 | `lessons/` | One file per hard-won lesson — what went wrong, why, and the fix. Append-only. |
-| `model-notes/` | Notes about RigBy2D itself — what it is good for, what this machine's install can do, and the settings that worked. Text only. |
+| `model-notes/` | Notes about Rigby2D itself — what it is good for, what this machine's install can do, and the settings that worked. Text only. |
 | `recipes/` | A script + settings that produced something good. **Text only** — never the artifact. |
 | `workflows/` | Known-good command sequences plus the notes on when to use them. |
 | `vault_index.md` | **The map.** One row per entry, with its status. This is what an agent reads to fetch wisdom — never the folders themselves. |
@@ -179,12 +180,20 @@ a trap.
 
 ## What is in here right now
 
-**Nothing yet.** This workshop was scaffolded on 2026-11-17 and the vault is empty on
-purpose — no fact about RigBy2D has been verified yet, and an unverified guess is worse
-than an empty folder.
+**Seven entries**, written on 2026-11-17 by the first real job run through this workshop:
 
-The research contract in `../AGENTS.md` §4 is what fills it. Every entry, with its status,
-goes in [`vault_index.md`](vault_index.md). That file is the map; these folders are the
-territory. Read the index, not the folders.
+- **two model notes** — where Rigby2D and See-Through are installed, and how to talk to them
+- **three lessons** — the bone channel conventions, atlas region names with spaces, and what a
+  moved install does to its own internal links
+- **two decisions** — why the tools live in `V:\06_App` and not inside a project, and why
+  nothing is reached through a symlink or a junction
+
+Every entry was checked by running the thing and recording what literally happened.
+Every entry, with its status, has a row in [`vault_index.md`](vault_index.md). That file is
+the map; these folders are the territory. Read the index, not the folders.
+
+The research contract in `../AGENTS.md` §4 still has open questions. Each answer goes into
+a file under the matching folder, and each file gets a row in the index **in the same
+commit**.
 
 _Scaffolded 2026-11-17 for RigBy2D_Workshop._

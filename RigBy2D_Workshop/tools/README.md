@@ -1,6 +1,6 @@
 # `tools/` — the tool layer
 
-The scripts that drive RigBy2D. Each one is a repeatable mechanical action that a skill
+The scripts that drive Rigby2D. Each one is a repeatable mechanical action that a skill
 can call: start something, stop something, run a command, read a state.
 
 ## What belongs here
@@ -12,19 +12,35 @@ paragraph, it is a skill. If it is a script with arguments, it is a tool.
 |---|---|
 | _(none yet)_ | |
 
-## What RigBy2D specifically needs
+Nothing has needed a tool of its own yet, and that is not an oversight. The control surface
+turned out to be wide enough that the skills call it directly: the `rigby` CLI
+(`node <install>/bin/rigby.js call <tool> --args-file ...`) runs the same implementations
+the MCP server exposes, so a script that needs an editor operation needs no wrapper. If a
+procedure starts needing four or five decisions of its own, it becomes a tool.
 
-**Unknown — and deliberately not guessed.** Which tools this workshop needs follows from
-what RigBy2D actually exposes, and that is one of the open questions in `../AGENTS.md` §4.
-Write this section once the control surface has been probed, and keep it in the order an
-agent is most likely to want the tools.
+## What Rigby2D specifically needs
+
+**Probed on 2026-11-17.** Rigby2D exposes two surfaces, and they are the same code:
+
+1. **The MCP server** — `src/mcp/server.js` in the install, stdio JSON-RPC, **45 tools**.
+   These are the editor's own implementations, not a wrapper.
+2. **The `rigby` CLI** — `bin/rigby.js`, which runs the identical implementations. It is
+   the scriptable path: no handshake, works from any directory, and `call batch_edit`
+   applies a whole operation list in one transaction.
+
+Both are reached through the install at `V:\06_App\Rigby2D`, resolved at run
+time from `RIGBY2D_HOME` or an explicit `--rigby` — never a hardcoded path. The client
+definition for the MCP server belongs to the **project** that uses the app, because
+`--root` has to point at that project's workspace.
+
+See `.vault/model-notes/2026-11-17-rigby2d-install-and-control-surface.md` for the detail.
 
 The generic rules below are inherited from the house shape. They hold whatever the answers
 turn out to be.
 
 ## Rules every tool obeys
 
-1. **Never kill something the user started.** If a tool starts RigBy2D, it records the
+1. **Never kill something the user started.** If a tool starts Rigby2D, it records the
    PID and only ever stops *that* PID. An instance the user launched themselves is never
    touched. Restarting the app is the user's call.
 2. **Never write into a live scene or session by accident.** A running instance may hold
@@ -35,7 +51,7 @@ turn out to be.
    hardcode a version or a path that a later update invalidates.
 5. **No media in the workspace.** Tools write into the destination. Scratch goes outside
    this tree. Nothing binary lands here.
-6. **Fail loudly.** A tool that cannot reach RigBy2D says so and says what it tried. A
+6. **Fail loudly.** A tool that cannot reach Rigby2D says so and says what it tried. A
    tool that half-succeeded is worse than one that failed.
 
 ## Writing one

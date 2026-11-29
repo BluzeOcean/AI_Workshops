@@ -1,0 +1,193 @@
+{
+  "_comment": [
+    "The pipeline that produced this workspace's deliverable, expressed as data.",
+    "Each stage is one command from one of the other skills in this set.",
+    "Run it with:",
+    "    node ../scripts/run_pipeline.mjs --config pipeline.json",
+    "and a slice with --from <stage> --to <stage>.",
+    "",
+    "The rig is described by the reference specs of the skills that own them:",
+    "  the bone hierarchy  -> rb2d-op-build-rig/references/example-spec.json",
+    "  the layer roles     -> rb2d-op-build-rig/references/example-roles.json",
+    "  the mesh bindings   -> rb2d-op-build-mesh-weights/references/example-mesh-spec.json",
+    "  the idle motion    -> rb2d-op-animate-idle/references/example-idle-spec.json",
+    "",
+    "The tools are NOT inside the project. They live under 'toolsRoot':",
+    "  V:/06_App/Rigby2D       Rigby2D checkout (branch develop)",
+    "  V:/06_App/See-Through   See-Through checkout (branch main)",
+    "The same two paths are also published as the RIGBY2D_HOME and",
+    "SEE_THROUGH_HOME environment variables, which every script honours as",
+    "the ambient fallback when no explicit flag is given.",
+    "",
+    "Point 'workspace' at another directory and the whole chain runs there."
+  ],
+
+  "vars": {
+    "workspace": "V:/04_Projects/2DRigging/workspace",
+    "toolsRoot": "V:/06_App",
+    "rigby": "{toolsRoot}/Rigby2D",
+    "seeThrough": "{toolsRoot}/See-Through",
+    "projectSkills": "V:/04_Projects/2DRigging/workspace/.skills",
+    "candidates": "{workspace}/input/candidates",
+    "src": "{workspace}/input/character.png",
+    "psdDir": "{workspace}/psd",
+    "rigProject": "{workspace}/rig_project/anime_girl_idle.rigby",
+    "exportsDir": "{workspace}/exports",
+    "viewerDir": "{workspace}/viewer",
+    "opsFile": "{workspace}/rig_project/_idle_ops.json"
+  },
+
+  "stages": [
+    {
+      "name": "setup-see-through",
+      "note": "clone the repo, build the venv, fetch the three checkpoints",
+      "cmd": ["python", "{skills}/see-op-setup/scripts/setup_see_through.py",
+              "--workspace", "{workspace}", "--repo", "{seeThrough}"],
+      "produces": ["{seeThrough}/inference/scripts/inference_psd.py"]
+    },
+    {
+      "name": "verify-see-through",
+      "cmd": ["{py}", "{skills}/see-op-setup/scripts/verify_see_through.py",
+              "--workspace", "{workspace}", "--repo", "{seeThrough}", "--json"]
+    },
+    {
+      "name": "setup-rigby2d",
+      "note": "clone, npm install, download the release binary, register the MCP server",
+      "cmd": ["node", "{skills}/rb2d-op-install-editor/scripts/setup_rigby2d.mjs",
+              "--workspace", "{workspace}", "--repo", "{rigby}"],
+      "produces": ["{rigby}/bin/rigby.js"]
+    },
+    {
+      "name": "mcp-handshake",
+      "note": "prove the MCP server answers initialize + tools/list",
+      "cmd": ["node", "{skills}/rb2d-op-install-editor/scripts/mcp_handshake.mjs",
+              "--workspace", "{workspace}", "--server", "{rigby}/src/mcp/server.js"]
+    },
+    {
+      "name": "source-qc",
+      "note": "measure the generated candidates against the rigging gates",
+      "cmd": ["{py}", "{skills}/2drig-op-prepare-source/scripts/qc_character.py", "{candidates}"]
+    },
+    {
+      "name": "source-key",
+      "note": "alpha-key the chosen candidate onto transparency",
+      "cmd": ["{py}", "{skills}/2drig-op-prepare-source/scripts/key_background.py", "{candidates}/C_s71_001.jpg", "{src}"],
+      "produces": ["{src}"]
+    },
+    {
+      "name": "decompose",
+      "note": "See-Through: one image -> a depth-ordered layered PSD",
+      "cmd": ["node", "{skills}/see-op-decompose/scripts/decompose.mjs",
+              "--workspace", "{workspace}", "--see-through", "{seeThrough}",
+              "--src", "{src}",
+              "--out-dir", "{psdDir}/see_through_out", "--seed", "42", "--resolution", "1280"],
+      "produces": ["{psdDir}/see_through_out/character.psd"]
+    },
+    {
+      "name": "rig-ready",
+      "note": "left/right splits, the fused-boot cut, the faint-layer repair",
+      "cmd": ["{py}", "{skills}/see-op-decompose/scripts/make_rig_ready.py",
+              "--psd", "{psdDir}/see_through_out/character.psd",
+              "--source", "{src}",
+              "--out", "{psdDir}/character_decomposed.psd",
+              "--work", "{psdDir}/layers_work",
+              "--lr-tags", "handwear,legwear",
+              "--component-layers", "eyewhite,irides",
+              "--fused-layers", "footwear",
+              "--repair", "eyebrow",
+              "--rigby", "{rigby}",
+              "--see-through", "{seeThrough}"],
+      "produces": ["{psdDir}/character_decomposed.psd"]
+    },
+    {
+      "name": "export-layers",
+      "cmd": ["{py}", "{skills}/see-op-decompose/scripts/export_layers.py",
+              "{psdDir}/character_decomposed.psd", "{psdDir}/layers_preview"],
+      "produces": ["{psdDir}/layers_preview/layers_manifest.json"]
+    },
+    {
+      "name": "audit-layers",
+      "note": "contact sheet, composite, face comparison, halo test",
+      "cmd": ["{py}", "{skills}/see-op-decompose/scripts/audit_layers.py",
+              "{psdDir}/layers_preview", "{src}", "{psdDir}/audit"]
+    },
+    {
+      "name": "import-rig",
+      "note": "import the PSD into Rigby2D and run AutoRig on it",
+      "cmd": ["node", "{skills}/rb2d-op-build-rig/scripts/import_autorig.mjs",
+              "--rigby", "{rigby}",
+              "--psd", "{psdDir}/character_decomposed.psd",
+              "--out", "{rigProject}",
+              "--roles", "{skills}/rb2d-op-build-rig/references/example-roles.json",
+              "--sides", "{skills}/rb2d-op-build-rig/references/example-roles.json",
+              "--meshes", "all", "--ik", "true"],
+      "produces": ["{rigProject}"]
+    },
+    {
+      "name": "build-rig",
+      "note": "the target bone hierarchy: 67 bones, placed at their world transforms",
+      "cmd": ["node", "{skills}/rb2d-op-build-rig/scripts/rig_build.mjs",
+              "--rigby", "{rigby}", "--project", "{rigProject}",
+              "--spec", "{skills}/rb2d-op-build-rig/references/example-spec.json",
+              "--out", "{rigProject}"]
+    },
+    {
+      "name": "rename-slots",
+      "note": "spaces in slot names break several Spine runtimes",
+      "cmd": ["node", "{skills}/rb2d-op-build-rig/scripts/rename_slots.mjs",
+              "--rigby", "{rigby}", "--project", "{rigProject}", "--out", "{rigProject}",
+              "back hair=back_hair,front hair=front_hair"]
+    },
+    {
+      "name": "mesh-weights",
+      "note": "dense triangulated meshes with smooth distance-based weights",
+      "cmd": ["node", "{skills}/rb2d-op-build-mesh-weights/scripts/mesh_tool.mjs",
+              "--rigby", "{rigby}", "--project", "{rigProject}",
+              "--spec", "{skills}/rb2d-op-build-mesh-weights/references/example-mesh-spec.json",
+              "--out", "{rigProject}"]
+    },
+    {
+      "name": "idle-make",
+      "note": "the seamless idle clip, as a batch_edit operation list",
+      "cmd": ["node", "{skills}/rb2d-op-animate-idle/scripts/make_idle.mjs",
+              "--rigby", "{rigby}", "--project", "{rigProject}",
+              "--spec", "{skills}/rb2d-op-animate-idle/references/example-idle-spec.json",
+              "--out", "{opsFile}"],
+      "produces": ["{opsFile}"]
+    },
+    {
+      "name": "idle-apply",
+      "cmd": ["node", "{rigby}/bin/rigby.js", "call", "batch_edit",
+              "--args-file", "{opsFile}", "--json"]
+    },
+    {
+      "name": "verify-loop",
+      "note": "the pose at t=0 and t=duration must match, bone for bone",
+      "cmd": ["node", "{skills}/rb2d-op-animate-idle/scripts/verify_loop.mjs",
+              "--rigby", "{rigby}", "--project", "{rigProject}", "--animation", "idle"]
+    },
+    {
+      "name": "export",
+      "note": "Spine 4.3 JSON + atlas + page, the binary .skel, the sprite sheet, the MP4",
+      "cmd": ["node", "{skills}/rb2d-op-export-runtime/scripts/export_all.mjs",
+              "--rigby", "{rigby}", "--project", "{rigProject}",
+              "--out", "{exportsDir}", "--name", "anime_girl",
+              "--animation", "idle", "--fps", "30", "--width", "640", "--height", "1120"],
+      "produces": ["{exportsDir}/anime_girl.json", "{exportsDir}/anime_girl.atlas",
+                   "{exportsDir}/anime_girl.png", "{exportsDir}/idle_preview.mp4"]
+    },
+    {
+      "name": "viewer",
+      "note": "the self-contained Three.js showcase",
+      "cmd": ["{py}", "{projectSkills}/spine-threejs-viewer/scripts/build_viewer.py",
+              "--exports", "{exportsDir}", "--out", "{viewerDir}/index.html", "--name", "anime_girl"],
+      "produces": ["{viewerDir}/index.html"]
+    },
+    {
+      "name": "viewer-test",
+      "note": "open it in a headless browser and check it renders",
+      "cmd": ["node", "{projectSkills}/spine-threejs-viewer/scripts/test_viewer.mjs",
+              "file:///{viewerDir}/index.html", "{exportsDir}/viewer_shot.png"]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # `model-notes/` — what works on this machine
 
-Notes about RigBy2D itself: which version, which settings, what it is good for. Text
+Notes about Rigby2D itself: which version, which settings, what it is good for. Text
 only — the app and its add-ons live in their own install directories.
 
 ```

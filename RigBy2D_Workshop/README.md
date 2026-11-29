@@ -1,6 +1,6 @@
 # RigBy2D_Workshop
 
-A workspace that gives any agent the ability to drive RigBy2D.
+A workspace that gives any agent the ability to drive Rigby2D.
 
 **Tell the agent to read this file, then `AGENTS.md`.** That is the entire entry point.
 `AGENTS.md` is the **gateway and the rules** — where everything is, how to look it up, and
@@ -27,27 +27,38 @@ point at are fetched on demand.
 The workshop is **agent-agnostic**: markdown, plain JSON and small scripts. There is no
 `.claude/`, no `.cursor/`, no agent-tool config in the tree. A skill is a folder with a
 `SKILL.md` — any agent that can read a markdown file can use one. Where an agent needs a
-pointer into this workshop (a junction into its own skills directory, an MCP registration),
-that pointer lives in the **agent's own configuration**, not here.
+pointer into this workshop (an MCP registration), that pointer lives in the **agent's
+own configuration**, not here.
 
-## This workshop is empty on purpose
+**There are no links of any kind.** A skill is a real directory at
+`.skills/<app>-op-<verb-noun>/`, opened by its path — no symlink, no junction, no
+agent-tool folder pointing into the tree. That is what makes the workshop portable:
+clone it onto another machine and every skill still works, because nothing about where
+it lives is a pointer to somewhere else.
 
-**It was scaffolded on 2026-11-17 and holds no capabilities yet** — no skills, no vault
-entries, no tools, and no verified facts about RigBy2D.
+## What this workshop holds now
 
-That is the design, not a gap. A workshop that ships a plausible but unverified
-description of an application teaches the next agent to trust a guess. An empty workshop
-teaches it to go and find out.
+**Scaffolded 2026-11-17, populated the same day** by the first real job run through it —
+one anime illustration in, a 67-bone rigged and animated character out.
 
-**The first task is the research contract in `AGENTS.md` §4**: find the install, find the
-control surface, probe the API, find where the output goes, and verify one real trap.
-Then write the answers into `.vault/` and replace §4 with the result.
+| Layer | State |
+|---|---|
+| `.skills/` | **Nine skills**, forged from that job — the catalog is `.skills/skill_catalog.md` |
+| `.vault/` | **Six entries** — two model notes, three lessons, one decision |
+| `tools/` | A specification, not an implementation — see `tools/README.md` |
+
+Every fact in the vault was checked by running the thing and recording what literally
+happened. That was the point of starting empty: a workshop that ships a plausible but
+unverified description of an application teaches the next agent to trust a guess.
+
+**The research contract in `AGENTS.md` §4 is half-answered.** What was verified is in
+`.vault/model-notes/`; the questions still open are listed in §4 itself.
 
 ## Quick start for an agent
 
 1. Read `AGENTS.md`. It is the gateway: the map, the lookup discipline, and the rules for
    working inside the workshop.
-2. Read **`AGENTS.md` §4** — the state of what is known about RigBy2D, and the research
+2. Read **`AGENTS.md` §4** — the state of what is known about Rigby2D, and the research
    contract for what is not.
 3. Confirm the **destination** for the task — which folder the output lands in. If the
    user has not said, ask. The rule is in `AGENTS.md` §3.
@@ -87,8 +98,10 @@ machine state that has stopped being true is marked `stale`; two entries answeri
 question are merged; a procedure that keeps being repeated moves into `.skills/`. The
 procedure is `.vault/README.md` → *Maintenance*.
 
-Every skill folder is named `rb2d-op-<verb-noun>`, and the frontmatter `name:` matches the
-folder exactly — the convention is in `.skills/README.md`.
+Every skill folder is named `<app>-op-<verb-noun>`, and the frontmatter `name:`
+matches the folder exactly — the convention is in `.skills/README.md`. The prefixes in use:
+`rb2d` for Rigby2D, `see` for See-Through, `2drig` for a procedure that spans the 2D rigging
+pipeline or belongs to neither application.
 
 ## The ideas
 
@@ -98,7 +111,7 @@ file tell an agent *where* everything is and *when* to open it — they do not c
 skill bodies or the vault entries with them. Fetch the one you need, when you need it.
 
 **`AGENTS.md` is a router, not a manual.** It holds the rules for working in the workshop
-and points at the catalogs for everything else. The RigBy2D rules — where work goes, how to
+and points at the catalogs for everything else. The Rigby2D rules — where work goes, how to
 reach the app, what its API speaks — live in the vault and the skills, where they are read
 when a task needs them and kept current in one place.
 
@@ -117,15 +130,21 @@ procedure is `AGENTS.md` §5.
 been written yet. Read `tools/README.md` for what they have to do and what they must not
 do.
 
+The procedures that *are* implemented live in `.skills/`, not here — each skill carries
+its own `scripts/`, next to the `SKILL.md` that explains it.
+
 ## State of the MCP surface
 
-**Unknown, and not guessed.** Whether RigBy2D ships an MCP bridge, a plugin, or nothing at
-all is one of the open questions in `AGENTS.md` §4.
+**Rigby2D ships its own MCP bridge.** It is a stdio server at `src/mcp/server.js` in the
+install at `V:\06_App\Rigby2D`, exposing **45 tools** — and those tools are the editor's
+own implementations, not a wrapper. The `rigby` CLI runs the identical implementations and
+is the scriptable path. Both are documented in
+`.vault/model-notes/2026-11-17-rigby2d-install-and-control-surface.md`.
 
 **The workshop carries no MCP configuration** — no `.mcp.json`, no `.mcp.json.example`.
-When a bridge is found, the client definition and the procedure for registering it live
-together in the skill that needs them, as `.skills/<name>/SKILL.md` and
-`.skills/<name>/references/<file>.json`.
+The client definition belongs to the **project** that uses the app, because `--root` has to
+point at that project's workspace. The procedure for registering it lives with the skill
+that needs it, in `.skills/rb2d-op-install-editor/SKILL.md`.
 
 ## Sister workshops
 

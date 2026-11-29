@@ -1,7 +1,7 @@
 # AGENTS.md — RigBy2D_Workshop
 
 **This file is the gateway to the workshop, and the rules for working inside it.** It says
-where things are and how the workshop behaves. **It does not teach you RigBy2D.**
+where things are and how the workshop behaves. **It does not teach you Rigby2D.**
 
 | If you need | Read |
 |---|---|
@@ -10,7 +10,7 @@ where things are and how the workshop behaves. **It does not teach you RigBy2D.*
 | a script | `tools/README.md` → the tool's spec |
 | how to write a skill | `.skills/README.md` |
 | how to write memory, and the prune procedure | `.vault/README.md` |
-| **how to drive RigBy2D itself** | **§4 — open, and it is the first thing to fill in** |
+| **how to drive Rigby2D itself** | **§4 — open, and it is the first thing to fill in** |
 
 **Do not read a folder end to end.** Every layer here is indexed for exactly that reason.
 
@@ -33,15 +33,24 @@ cheap to clone.
 
 The two catalogs are the whole workshop. The folders are the territory.
 
-### Its current state — empty on purpose
+### Its current state — filled by one real job
 
-**This workshop was scaffolded on 2026-11-17 and holds no capabilities yet.** There are no
-skills, no vault entries, no tools, and — importantly — **no verified facts about
-RigBy2D**. §4 is the research contract that turns it into a working workshop.
+**Scaffolded 2026-11-17; populated the same day** by the first real job run through it —
+one anime illustration in, a 67-bone rigged and animated character out.
 
-That emptiness is the design, not a gap to paper over. A workshop that ships a plausible
-but unverified description of an application teaches the next agent to trust a guess. An
-empty workshop teaches it to go and find out.
+| Layer | State |
+|---|---|
+| `.skills/` | **Nine skills**, forged from that job — see `.skills/skill_catalog.md` |
+| `.vault/` | **Six entries** — two model notes, three lessons, one decision |
+| `tools/` | A specification, not an implementation — see `tools/README.md` |
+
+**§4 now records what was verified by running it**, not what is still unknown, and lists
+the questions that remain open.
+
+The emptiness was the design — a workshop that ships a plausible but unverified
+description of an application teaches the next agent to trust a guess. What replaced it
+is the opposite: every fact here was checked by running the thing and recording what
+literally happened.
 
 ---
 
@@ -69,7 +78,7 @@ everything else is fetched when a task needs it.
 
 ### Text only
 
-**This tree holds no RigBy2D media files of any kind** — no spritesheets, no rigs, no
+**This tree holds no Rigby2D media files of any kind** — no spritesheets, no rigs, no
 skeletons, no exported animations, no pictures, no renders, no audio, no video, no
 archives, and no other large or binary file.
 
@@ -89,25 +98,36 @@ archives, and no other large or binary file.
 **Nothing in this tree is specific to one agent tool.** No `.claude/`, no `.cursor/`, no
 editor config, no framework manifest, no agent-plugin directory.
 
-Where an agent needs a pointer into this workshop — a junction into its own skills
-directory, an MCP registration, a settings file — that pointer belongs **outside** this
-tree, in the agent's own configuration, or beside the skill that needs it, as
-`.skills/<name>/references/`. **The workshop carries the content; the agent carries the
-wiring.**
+Where an agent needs a pointer into this workshop — an MCP registration, a settings
+file — that pointer belongs **outside** this tree, in the agent's own configuration, or
+beside the skill that needs it, as `.skills/<name>/references/`. **The workshop carries
+the content; the agent carries the wiring.**
+
+**The skills are opened by path.** There is no symlink, junction or agent-tool folder
+inside this tree, and none pointing into it. A skill is a real directory at
+`.skills/<app>-op-<verb-noun>/`, and an agent reaches it by that path. That is what
+makes the workshop portable: it can be cloned onto another machine and every skill
+still works, because nothing about where it lives is a pointer to somewhere else.
+
+```
+.skills/rb2d-op-build-rig/SKILL.md
+.skills/see-op-decompose/SKILL.md
+```
 
 ### Naming
 
-- Every skill folder is `rb2d-op-<verb-noun>`, and the frontmatter `name:` matches the
+- Every skill folder is `<app>-op-<verb-noun>`, and the frontmatter `name:` matches the
   folder exactly. The prefix says which application the skill belongs to and keeps
-  RigBy2D skills from colliding with skills from other workshops in a shared skills
-  directory.
+  Rigby2D skills from colliding with skills from other workshops in a shared skills
+  directory. The prefixes in use: `rb2d` for Rigby2D, `see` for See-Through, `2drig` for
+  a procedure that spans the 2D rigging pipeline or belongs to neither application.
 - Vault files are `<kind>/YYYY-MM-DD-short-slug.md`.
 - A skill that exists but is not in the catalog is a skill nobody will find. A vault
   entry with no index row is an entry nobody will find — and the next prune deletes it.
 
 ### The destination is confirmed, never assumed
 
-**The destination is the folder RigBy2D output lands in. You must know it BEFORE you
+**The destination is the folder Rigby2D output lands in. You must know it BEFORE you
 produce anything.**
 
 - If the user gave you a destination → use **exactly** that path. Character for character.
@@ -116,30 +136,51 @@ produce anything.**
 
 The order is always: **confirm destination → work → save there.**
 
-What that means concretely for RigBy2D — whether the app pins its output path at launch,
+What that means concretely for Rigby2D — whether the app pins its output path at launch,
 whether it writes anywhere at all, and whether it will overwrite what is already there —
 is one of the open questions in §4. Until it is answered, ask.
 
 ---
 
-## 4. RigBy2D — the part that is not written yet
+## 4. Rigby2D — what is known, and what is still open
 
-**This section is the workshop's first task.** Everything in §1–§3 is the house shape that
-every workshop in this repo follows and that does not depend on the application. §4 is
-where the application enters, and it is **empty** — deliberately.
+**This section was the workshop's first task, and it is now partly written.** Questions 1,
+2, 4, 5 and 6 were answered on 2026-11-17 by running the thing; the answers are in
+`.vault/model-notes/`. Questions 3 and 7 are still open.
+
+Everything in §1–§3 is the house shape that every workshop in this repo follows and that
+does not depend on the application. §4 is where the application enters.
 
 ### The rule
 
-> **Never write a fact about RigBy2D that was not verified by running it.** A protocol
+> **Never write a fact about Rigby2D that was not verified by running it.** A protocol
 > described from memory is a guess with a confident tone, and the next agent will trust it.
 
 Verify by **running** the thing and recording what literally happened — the command, the
 exit code, the literal response shape.
 
-### The research contract
+### What is verified
+
+| Question | The answer | Where the detail is |
+|---|---|---|
+| 1. **Where is it installed?** | `V:\06_App\Rigby2D` — a git clone of `jaisurya-dev-art/rigby2d`, branch `develop`, HEAD `db59320` (2026-11-17). The companion tool See-Through is `V:\06_App\See-Through`. **Neither is inside a project.** | `.vault/model-notes/2026-11-17-rigby2d-install-and-control-surface.md` |
+| 2. **What is the control surface?** | Two surfaces, and they are the *same code*: the stdio MCP server at `src/mcp/server.js` exposing **45 tools**, and the `rigby` CLI at `bin/rigby.js`, which runs the identical tool implementations. The CLI is the scriptable path. | the same model note |
+| 4. **What does its API speak?** | JSON-RPC over stdio. The MCP tools are the editor's own implementations, not a wrapper around them. | the same model note |
+| 5. **Where does output go?** | A `.rigby` work file is a ZIP of `project.json` plus `images/*.png`, and it belongs to the **project**. The install owns nothing. | the same model note |
+| 6. **What file types does it produce?** | `.rigby` work files, Spine `.json` and `.skel` skeletons, `.atlas` plus its page PNG, sprite sheets, and `.mp4` previews. **None of them may land in this tree.** | the same model note, and §3 *Text only* |
+
+### The research contract — the part still open
 
 These are the questions that have to be answered, and where each answer belongs. Answer
 them by probing the machine, not by reading documentation alone.
+
+| # | Question | Status | How to answer it | Where the answer goes |
+|---|---|---|---|---|
+| 3 | **Is anything running right now?** | open | Check processes and listening ports. A live instance holding the user's work is a fact that must be warned about. | `.vault/model-notes/` |
+| 7 | **What are the expensive traps?** | partly | Context failures, silent defaults, version-changed APIs, ops that do nothing without a selection. **Verify one of them; do not invent it.** Three are recorded so far: the bone channel conventions, atlas region names containing spaces, and what a moved install does to its own internal links. | `.vault/lessons/` |
+
+Questions 1, 2, 4, 5 and 6 are answered and live in `.vault/model-notes/`. Read those
+files rather than re-deriving them.
 
 | # | Question | How to answer it | Where the answer goes |
 |---|---|---|---|
@@ -166,7 +207,7 @@ say which is which.
 3. Replace this section with the result: the install and **the rule for resolving the
    version**, **how to talk to the app** (every surface, with the verified protocol), the
    rules that cost time, and a reference table.
-4. If a task produced a repeatable procedure, forge it into `.skills/rb2d-op-<verb-noun>/`
+4. If a task produced a repeatable procedure, forge it into `.skills/<app>-op-<verb-noun>/`
    and add its row to `.skills/skill_catalog.md`.
 
 **The version is resolved, never pinned.** That rule holds whatever the answers turn out
@@ -177,9 +218,9 @@ kind of bug that produces "why does the API differ?" answers three weeks later.
 
 ### Until then
 
-If a task arrives that needs RigBy2D and §4 is still empty, **research first, then do the
-task.** Do not improvise an API from memory, and do not quietly build the whole thing on
-an unverified guess — that is how a workshop starts lying to the next agent.
+If a task arrives that needs Rigby2D and §4 does not cover it, **research first, then do
+the task.** Do not improvise an API from memory, and do not quietly build the whole thing
+on an unverified guess — that is how a workshop starts lying to the next agent.
 
 ---
 
@@ -303,8 +344,8 @@ git push origin master          # then push it
 | the tools | `tools/README.md` |
 | how to write a skill | `.skills/README.md` |
 | how to write memory, and the prune procedure | `.vault/README.md` |
-| **how to drive RigBy2D** | **§4 — open; the research contract lives there** |
+| **how to drive Rigby2D** | **§4 — open; the research contract lives there** |
 | the sister workshops | `../Blender_Workshop/`, `../Unreal_Workshop/`, `../Unity_Workshop/`, `../ComfyUI_Workshop/` |
 
-> **The path to RigBy2D is not a constant.** It moves when the app is updated. Resolve it —
+> **The path to Rigby2D is not a constant.** It moves when the app is updated. Resolve it —
 > never assume a path you were told about once is still correct.

@@ -1,0 +1,108 @@
+{
+  "_comment": [
+    "Which layers get a dense deform mesh, and which bone chains they follow.",
+    "'bones' is the list of bones a layer is bound to; the weights are",
+    "distance-based, so a layer that lists the three bones of a hair strand",
+    "bends along that strand on its own.",
+    "",
+    "Density: points = outline vertices, interior = how many interior points",
+    "per area (none | low | medium | high), minAngle = degrees; interior points",
+    "are added until no triangle is thinner than that. holes = trace inner",
+    "contours (a ring stays a ring). expand = pixels the shape is grown by",
+    "before it is traced, so the outline never cuts into the art."
+  ],
+
+  "slots": [
+    { "slot": "back_hair", "slotBone": "back_hair_center_1",
+      "bones": ["back_hair_center_1", "back_hair_center_2", "back_hair_center_3",
+                "back_hair_left_1", "back_hair_left_2", "back_hair_left_3",
+                "back_hair_right_1", "back_hair_right_2", "back_hair_right_3"],
+      "points": 56, "interior": "high", "minAngle": 18, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "front_hair", "slotBone": "bangs_center_1",
+      "bones": ["bangs_center_1", "bangs_center_2", "bangs_center_3",
+                "bangs_left_1", "bangs_left_2", "bangs_left_3",
+                "bangs_right_1", "bangs_right_2", "bangs_right_3",
+                "side_hair_left_1", "side_hair_left_2", "side_hair_left_3",
+                "side_hair_right_1", "side_hair_right_2", "side_hair_right_3"],
+      "points": 56, "interior": "high", "minAngle": 18, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "topwear", "slotBone": "chest",
+      "bones": ["spine_lower", "spine_upper", "chest", "ribbon_bow_1", "ribbon_bow_2", "ribbon_bow_3"],
+      "points": 44, "interior": "high", "minAngle": 18, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "bottomwear", "slotBone": "skirt_front_1",
+      "bones": ["skirt_front_1", "skirt_front_2", "skirt_front_3", "skirt_front_4",
+                "skirt_left_1", "skirt_left_2", "skirt_left_3",
+                "skirt_right_1", "skirt_right_2", "skirt_right_3"],
+      "points": 48, "interior": "high", "minAngle": 18, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "handwear-r", "slotBone": "upper_arm_R",
+      "bones": ["upper_arm_R", "forearm_R", "hand_R"],
+      "points": 32, "interior": "medium", "minAngle": 15, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "handwear-l", "slotBone": "upper_arm_L",
+      "bones": ["upper_arm_L", "forearm_L", "hand_L"],
+      "points": 32, "interior": "medium", "minAngle": 15, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "legwear-r", "slotBone": "thigh_R",
+      "bones": ["thigh_R", "calf_R"],
+      "points": 28, "interior": "medium", "minAngle": 15, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "legwear-l", "slotBone": "thigh_L",
+      "bones": ["thigh_L", "calf_L"],
+      "points": 28, "interior": "medium", "minAngle": 15, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "footwear-r", "slotBone": "foot_R",
+      "bones": ["calf_R", "foot_R"],
+      "points": 24, "interior": "medium", "minAngle": 15, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "footwear-l", "slotBone": "foot_L",
+      "bones": ["calf_L", "foot_L"],
+      "points": 24, "interior": "medium", "minAngle": 15, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "neck", "slotBone": "neck",
+      "bones": ["neck", "head"],
+      "points": 20, "interior": "low", "minAngle": 12, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "face", "slotBone": "head",
+      "bones": ["head", "face_base"],
+      "points": 24, "interior": "low", "minAngle": 12, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "ears", "slotBone": "ear_left",
+      "bones": ["ear_left", "head"],
+      "points": 16, "interior": "low", "minAngle": 10, "holes": false, "threshold": 128, "expand": 2, "smoothing": 1 },
+
+    { "slot": "nose", "slotBone": "nose",
+      "bones": ["nose"],
+      "points": 12, "interior": "none", "minAngle": 0, "holes": false, "threshold": 128, "expand": 1, "smoothing": 1 },
+
+    { "slot": "mouth", "slotBone": "mouth",
+      "bones": ["mouth"],
+      "points": 12, "interior": "none", "minAngle": 0, "holes": false, "threshold": 128, "expand": 1, "smoothing": 1 },
+
+    { "slot": "eyebrow", "slotBone": "head",
+      "bones": ["head", "eyebrows"],
+      "points": 24, "interior": "none", "minAngle": 0, "holes": false, "threshold": 128, "expand": 1, "smoothing": 1 },
+
+    { "slot": "eyewhite-r", "slotBone": "eyes_right",
+      "bones": ["eyes_right", "pupil_right"],
+      "points": 16, "interior": "low", "minAngle": 0, "holes": false, "threshold": 128, "expand": 1, "smoothing": 1 },
+
+    { "slot": "eyewhite-l", "slotBone": "eyes_left",
+      "bones": ["eyes_left", "pupil_left"],
+      "points": 16, "interior": "low", "minAngle": 0, "holes": false, "threshold": 128, "expand": 1, "smoothing": 1 },
+
+    { "slot": "irides-r", "slotBone": "pupil_right",
+      "bones": ["pupil_right"],
+      "points": 14, "interior": "low", "minAngle": 0, "holes": false, "threshold": 128, "expand": 1, "smoothing": 1 },
+
+    { "slot": "irides-l", "slotBone": "pupil_left",
+      "bones": ["pupil_left"],
+      "points": 14, "interior": "low", "minAngle": 0, "holes": false, "threshold": 128, "expand": 1, "smoothing": 1 },
+
+    { "slot": "eyelash", "slotBone": "head",
+      "bones": ["head", "eyes_left", "eyes_right"],
+      "points": 32, "interior": "none", "minAngle": 0, "holes": false, "threshold": 128, "expand": 1, "smoothing": 1 }
+  ]
+}

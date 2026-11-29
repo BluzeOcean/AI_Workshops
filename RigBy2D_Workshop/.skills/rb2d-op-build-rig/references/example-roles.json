@@ -1,0 +1,48 @@
+{
+  "_comment": [
+    "AutoRig corrections for a See-Through decomposition. AutoRig reads the",
+    "layer names and the layer positions; these overrides fix the guesses it",
+    "gets wrong. See-through names its layers after the semantic part, so the",
+    "mapping is almost always mechanical.",
+    "",
+    "Roles are from Rigby2D's own vocabulary: pupil, brow, eye, mouth, nose,",
+    "ear, jaw, hair, neck, forearm, upperarm, hand, thigh, shin, foot, arm,",
+    "leg, tail, wing, pelvis, head, torso.",
+    "",
+    "Sides are 'l' or 'r'. The character's left is on the IMAGE's right when",
+    "the character faces the viewer."
+  ],
+
+  "roles": {
+    "handwear-r": "arm",
+    "handwear-l": "arm",
+    "topwear": "torso",
+    "bottomwear": "pelvis",
+    "eyewhite-r": "eye",
+    "eyewhite-l": "eye",
+    "irides-r": "pupil",
+    "irides-l": "pupil",
+    "eyelash": "eye",
+    "eyebrow": "brow",
+    "ears": "ear",
+    "back hair": "hair",
+    "front hair": "hair",
+    "face": "head",
+    "nose": "nose",
+    "mouth": "mouth",
+    "neck": "neck",
+    "legwear-r": "leg",
+    "legwear-l": "leg",
+    "footwear-r": "foot",
+    "footwear-l": "foot"
+  },
+
+  "sides": {
+    "handwear-r": "r",
+    "handwear-l": "l",
+    "legwear-r": "r",
+    "legwear-l": "l",
+    "footwear-r": "r",
+    "footwear-l": "l"
+  }
+}

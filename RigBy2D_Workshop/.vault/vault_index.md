@@ -9,11 +9,16 @@ row, and opens only that entry. **Never read the vault end to end** — grep it 
 
 | Status | Entry | What it saves you |
 |---|---|---|
-| — | _(none yet)_ | |
+| active | `model-notes/2026-11-17-rigby2d-install-and-control-surface.md` | where Rigby2D is installed, its 45-tool MCP surface, the `rigby` CLI as the scriptable path, and how the MCP server is registered |
+| active | `model-notes/2026-11-17-see-through-install-and-control-surface.md` | where See-Through lives, why the system Python is the wrong one, and that its weights are repo-relative |
+| active | `lessons/2026-11-17-bone-channel-conventions.md` | translate is in the parent's frame, scale is along the bone's own axes — guessing them moves the artwork sideways |
+| active | `lessons/2026-11-17-slot-names-with-spaces-break-spine-runtimes.md` | a space in an atlas region name breaks third-party Spine runtimes, with no error from Rigby2D |
+| active | `lessons/2026-11-17-moving-an-install-breaks-its-internal-links.md` | a moved checkout keeps its old absolute link targets — and how to spot a broken Windows junction, which `islink()` does not see |
+| active | `decisions/2026-11-17-third-party-tools-live-in-06-app.md` | why Rigby2D and See-Through live in `V:\06_App` and not inside a project, and how they are resolved instead |
+| active | `decisions/2026-11-18-no-links-in-the-tree-or-the-install.md` | nothing is reached through a symlink or junction — skills are opened by path, and content that is needed twice is copied |
 
-**No entries yet.** This workshop was scaffolded on 2026-11-17 and the vault is empty on
-purpose. No fact about RigBy2D has been verified yet, and **an unverified guess is worse
-than an empty vault** — it reads like knowledge and gets trusted.
+**Seven entries.** The vault was empty on 2026-11-17 and was filled by the first real job
+run through it — one illustration in, a 67-bone rigged and animated character out.
 
 The research contract in `../AGENTS.md` §4 is what fills this table: find the install, find
 the control surface, probe the API, find where output goes, verify one real trap. Each

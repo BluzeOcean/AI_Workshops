@@ -27,25 +27,29 @@ point at are fetched on demand — never read them end to end.
 
 ## Naming convention
 
-**Every skill folder is named `rb2d-op-<verb-noun>`. The `rb2d-op-` prefix is mandatory.**
+**Every skill folder is named `<app>-op-<verb-noun>`. The `<app>-op-` prefix is mandatory.**
 
 ```
-rb2d-op-build-rig        <- verb-noun
-rb2d-op-export-animation <- verb-noun
-rb2d-op-import-sprites   <- verb-noun
+rb2d-op-build-rig        <- Rigby2D procedure
+see-op-decompose         <- See-Through procedure
+2drig-op-run-pipeline    <- whole-pipeline procedure
 ```
 
 The rules:
 
-1. **The folder name starts with `rb2d-op-`.** No exceptions. The prefix says which
-   application the skill belongs to, and it keeps RigBy2D skills from colliding with skills
+1. **The folder name starts with `<app>-op-`.** No exceptions. The prefix says which
+   application the skill belongs to, and it keeps Rigby2D skills from colliding with skills
    from other workshops in a shared skills directory.
-2. **`<verb-noun>` describes the operation**, in lowercase with hyphens:
-   `build-rig`, `export-animation`, `import-sprites`. Not `rig-building` or `sprites`.
-3. **The frontmatter `name:` must match the folder name exactly.** A mismatch is the usual
+2. **`<app>` is the application the skill drives**, in lowercase: `rb2d` for Rigby2D,
+   `see` for See-Through, `2drig` for a procedure that spans the 2D rigging pipeline or
+   belongs to neither application. A skill that drives no application is still named for
+   the job it serves.
+3. **`<verb-noun>` describes the operation**, in lowercase with hyphens:
+   `build-rig`, `export-runtime`, `decompose`. Not `rig-building` or `sprites`.
+4. **The frontmatter `name:` must match the folder name exactly.** A mismatch is the usual
    cause of a skill not registering.
-4. **A skill is one operation.** If the description needs the word "and", it is two skills.
-5. **Variants carry a situation suffix**, and the existing sibling is renamed to match, so
+5. **A skill is one operation.** If the description needs the word "and", it is two skills.
+6. **Variants carry a situation suffix**, and the existing sibling is renamed to match, so
    the family reads as siblings: `rb2d-op-import-sprites` → `rb2d-op-import-sprites-batch`.
 
 ---
@@ -70,7 +74,7 @@ skill by reading that one line, alongside every other skill it can see. It must 
 the *what* and the *when*:
 
 - ✅ `description: One sentence saying what it does AND when to use it.`
-- ❌ `description: RigBy2D helper.` — tells an agent nothing about when to use it.
+- ❌ `description: Rigby2D helper.` — tells an agent nothing about when to use it.
 
 Body rules:
 
@@ -106,7 +110,7 @@ To forge one:
 
 1. Do it once, for real.
 2. Write the `SKILL.md` that would have let you do it correctly the first time.
-3. Name the folder `rb2d-op-<verb-noun>` — **the prefix is not optional** — and make the
+3. Name the folder `<app>-op-<verb-noun>` — **the prefix is not optional** — and make the
    frontmatter `name:` match it exactly.
 4. Save any helper script next to the skill, in `scripts/`.
 5. If the task produced a lesson, write the lesson too, in `.vault/lessons/` — **and add
