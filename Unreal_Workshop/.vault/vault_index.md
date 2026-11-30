@@ -54,8 +54,10 @@ row, and opens only that entry. **Never read the vault end to end** — grep it 
 | active | [`lessons/2026-11-30-live-coding-blocks-every-editor-target-build.md`](lessons/2026-11-30-live-coding-blocks-every-editor-target-build.md) | "Unable to build while Live Coding is active" blocks the editor target of *every* project — `-NoHotReloadFromIDE`, and the scratch copy that keeps the user's editor untouched |
 | active | [`lessons/2026-11-30-a-plugin-outside-the-project-must-sit-directly-under-the-listed-directory.md`](lessons/2026-11-30-a-plugin-outside-the-project-must-sit-directly-under-the-listed-directory.md) | `AdditionalPluginDirectories` is scanned recursively but cooks wrong when the plugins are nested — they must sit directly under a listed entry |
 | active | [`model-notes/2026-11-30-the-plugin-toolset-surface.md`](model-notes/2026-11-30-the-plugin-toolset-surface.md) | What the Unreal MCP's `PluginToolset` can and cannot do — it creates plugins but writes no `Modules` array, so one module per plugin is the shape that needs no hand-editing |
+| active | [`lessons/2026-11-30-an-interface-function-must-not-collide-with-the-engine.md`](lessons/2026-11-30-an-interface-function-must-not-collide-with-the-engine.md) | `AActor` already owns `IsSelectable` — and an interface function is called through `Execute_`, never by name |
+| active | [`lessons/2026-11-30-do-not-create-a-second-world-inside-a-running-editor.md`](lessons/2026-11-30-do-not-create-a-second-world-inside-a-running-editor.md) | A test that creates its own world crashes a running editor on the level name — use a concrete fixture instead; and why the game target can be green while the editor target fails to link |
 
-**43 entries.** Folder charters (`decisions/README.md`, `lessons/README.md`, and the rest)
+**45 entries.** Folder charters (`decisions/README.md`, `lessons/README.md`, and the rest)
 are **not** entries — they say how a folder is written, not what is known.
 
 The `skills` have their own index: `.skills/skill_catalog.md`. The two indexes together are
