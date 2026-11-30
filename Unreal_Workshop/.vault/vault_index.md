@@ -51,8 +51,11 @@ row, and opens only that entry. **Never read the vault end to end** — grep it 
 | active | [`lessons/2026-11-29-a-git-ignore-pattern-can-swallow-a-folder-you-own.md`](lessons/2026-11-29-a-git-ignore-pattern-can-swallow-a-folder-you-own.md) | `Build/` in `.gitignore` also matches `Tools/build/` — git ignores case-insensitively on Windows, so anchor the engine's folders to the root |
 | active | [`model-notes/2026-11-29-the-unreal-python-api-in-ue-5-9.md`](model-notes/2026-11-29-the-unreal-python-api-in-ue-5-9.md) | The names that moved in 5.9 — `BlueprintEditorLibrary`, `GetAssets`, `get_blueprint_parent_class`, and the class-flags API Python does not have |
 | active | [`workflows/2026-11-29-run-the-game-headlessly-for-a-fixed-time.md`](workflows/2026-11-29-run-the-game-headlessly-for-a-fixed-time.md) | The known-good command for proving a game runs — `-game -benchmark -seconds=N`, and the startup noise that is not your error |
+| active | [`lessons/2026-11-30-live-coding-blocks-every-editor-target-build.md`](lessons/2026-11-30-live-coding-blocks-every-editor-target-build.md) | "Unable to build while Live Coding is active" blocks the editor target of *every* project — `-NoHotReloadFromIDE`, and the scratch copy that keeps the user's editor untouched |
+| active | [`lessons/2026-11-30-a-plugin-outside-the-project-must-sit-directly-under-the-listed-directory.md`](lessons/2026-11-30-a-plugin-outside-the-project-must-sit-directly-under-the-listed-directory.md) | `AdditionalPluginDirectories` is scanned recursively but cooks wrong when the plugins are nested — they must sit directly under a listed entry |
+| active | [`model-notes/2026-11-30-the-plugin-toolset-surface.md`](model-notes/2026-11-30-the-plugin-toolset-surface.md) | What the Unreal MCP's `PluginToolset` can and cannot do — it creates plugins but writes no `Modules` array, so one module per plugin is the shape that needs no hand-editing |
 
-**40 entries.** Folder charters (`decisions/README.md`, `lessons/README.md`, and the rest)
+**43 entries.** Folder charters (`decisions/README.md`, `lessons/README.md`, and the rest)
 are **not** entries — they say how a folder is written, not what is known.
 
 The `skills` have their own index: `.skills/skill_catalog.md`. The two indexes together are
