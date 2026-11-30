@@ -37,7 +37,11 @@ error itself.
 - **Check the engine before naming an interface function.** `grep` the engine header for
   the name you want. `AActor` already owns `IsSelectable`, `GetActorLocation`,
   `GetActorBounds`, `GetActorRotation`, `SetActorLocation` and more.
-- **Call it through `Execute_`.**
+- **Call it through `Execute_`** — but see the next lesson before you rely on it.
+  `Execute_` is the engine's dispatch for a *Blueprint* event, and it does not
+  necessarily deliver a **native** implementation:
+  [`2026-12-01-an-interface-event-does-not-reach-a-native-implementation.md`](2026-12-01-an-interface-event-does-not-reach-a-native-implementation.md).
+  A rule that has to be right asks for the C++ implementation.
 - **An implementing class does not re-declare the function.** It overrides
   `CanBeSelected_Implementation()` and reads its own state directly — never by calling
   the interface function it is implementing, which would recurse.
