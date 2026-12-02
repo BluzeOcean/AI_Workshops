@@ -28,6 +28,12 @@ the MCP session (`exec(open(path).read())`), not from a saved script file.
 in its own collection (`Tile_<name>`), 5–7 meshes per tile, flat-shaded, with a
 showcase render + one closeup render per tile in `assets/tiles/renders/`.
 
+**Height revision (2026-12-02, user feedback):** the 2nd-level elevated tile was too thin.
+Now the base spans z=-1..+3 (4.0 thick, 3.0 visible above ground — ~1.9x a regular troop
+body height, where the game's regular squad body is ~1.35*1.15≈1.55). Slopes rise 0→3
+to meet the terrace; lip sits at z=3.08. The elevated tile now reads correctly in the
+per-tile render.
+
 **Reuse when:** re-building WFC terrain tiles for the IronPath mock — reuse
 the same data-API sequence (Z-up scene, `from_pydata` quads, flat shading,
 per-tile hide-render closeups). The shipped MCP extension requires manual
