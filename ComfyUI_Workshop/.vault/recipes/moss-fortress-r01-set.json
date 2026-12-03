@@ -1,0 +1,86 @@
+{
+  "_comment": "IronPath — round 01 of the moving-fortress concept exploration. FIVE fortresses, ONE locked art style. The subject is the game's own Walking Fortress (the moving base the player chooses and survives with). The art direction is taken from the owner's own mock concepts in V:\\04_Projects\\WFC_Mock\\assets\\mock_concept art — painterly grimdark strategy-game illustration of a fortress on tank treads in a wasteland — and this round varies the DESIGN (archetype, construction, proportion) while the rendering style stays locked in the shared styleSuffix. House rules applied: no colour/material/finish in any concept sentence (palette and finish live only in styleSuffix); weapons are only hard-mounted (no hand-held weapons); the subject box is WIDE because a fortress is a low horizontal mass; the ground gets its own layout box so the terrain does not inherit a pool of light.",
+  "_designRule": "Each concept is an archetype with its own construction vocabulary. No concept repeats another's archetype. The three fortresses the design names are in this round (the tracked citadel, the spider walker, the hovering hulk) plus two new ones (the living carapace and the rolling foundry), so the game has a first pass at its own roster.",
+  "_destination": "V:\\03_Vault\\PKO\\2026-11-26_ironpath\\concept-art-raw (raw art only; nothing here is registered as a board page — the selected images are what go into the board)",
+  "width": 1344,
+  "height": 768,
+  "steps": 8,
+  "cfg": 2.5,
+  "prefix": "moss_mech_r01",
+  "promptPrefix": "A concept-art study of a colossal moving fortress, a walking war machine the size of a city block, ",
+  "styleSuffix": ". Every fortress in this series is drawn to one identical art standard, so the set reads as one production: painterly semi-realistic strategy-game concept illustration in the hand-painted style of a late-1990s fantasy real-time-strategy game, broad visible brush strokes, airbrushed gradients, heavy atmospheric haze, muted desaturated olive-grey and rust-brown palette with one narrow signal-amber accent on every machine, warm ember light against a cold overcast sky, fine film grain, dramatic low sun behind broken cloud. Every fortress shares the same family of heavy riveted iron plate over a dark mechanical underframe, the same exposed hydraulic pistons, black hose bundles and cable looms between the plates, the same heavy blackened tracks and gear wheels, the same blunt wedge nose, so the set reads as one manufacturer. All armour is soot-stained and battle-worn, with the same even field wear on every machine: a uniform chalky grey dust film on the upward-facing surfaces, faint scuffs on the leading edges and rust bleeding from the rivet lines. Shot identically on every fortress: a wide three-quarter front view from slightly below the machine's height, the whole fortress in frame with air around it, the machine occupying the middle band of the frame and the ground plane visible beneath it. The fortress stands in a bleak wasteland of cracked grey-brown earth, rusted rail lines running away from the camera, scattered rubble and broken masonry, the horizon low so the machine dominates the frame, cold haze and drifting smoke in the distance, a few tiny infantry figures at its feet for scale. No text, no lettering, no watermark, no interface, no caption.",
+  "negative": "nsfw, worst quality, low quality, bad anatomy, deformed, extra limbs, duplicated parts, watermark, text, lettering, signature, caption, interface, ui, logo, modern real-world tank, real-world military vehicle, photorealistic photograph, sleek sci-fi spaceship, flying saucer, showroom vehicle, pristine new paint, glossy showroom finish, plastic model, model kit, toy, anime, chibi, cartoon, cute, close-up portrait, tight crop, multiple vehicles, blurry, lowres, lens flare, heavy vignette",
+  "backdropDesc": "a bleak wasteland under a heavy overcast sky, cracked grey-brown earth with rusted rail lines running away from the camera, scattered rubble and broken masonry, the horizon low in the frame so the machine dominates, cold haze and drifting smoke in the distance, a few tiny infantry figures scattered at the machine's feet for scale, no buildings, no city, no walls",
+  "concepts": [
+    {
+      "name": "01_tracked_citadel",
+      "seed": 418824770311,
+      "prompt": "a tracked fortress carrying a squat gothic citadel on its back. A wide iron chassis slung on four heavy tracked bogies, a blocky citadel hull of blackened stone and riveted iron rising from the chassis, two square gun towers with short cannon barrels at the front corners, a tall central boiler stack venting thick black smoke, a spiked prow plate at the front, chain and ammunition racks along the flanks, and a squat barbican tower rising above the citadel",
+      "subject": "a colossal tracked fortress with a gothic citadel hull on four heavy tracked bogies, gun towers at the front corners and a tall central boiler stack",
+      "layout": {
+        "boxes": [
+          { "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0, "type": "obj", "desc": "BACKDROP" },
+          { "x": 0.0, "y": 0.72, "w": 1.0, "h": 0.28, "type": "obj", "desc": "the ground: cracked grey-brown earth and rusted rail lines running away from the camera, scattered rubble and broken masonry, flat dusty terrain lit evenly with no pool of light, no reflection, no bright corner" },
+          { "x": 0.08, "y": 0.2, "w": 0.84, "h": 0.56, "type": "obj", "desc": "SUBJECT" }
+        ],
+        "characterBoxes": ["3"]
+      }
+    },
+    {
+      "name": "02_living_carapace",
+      "seed": 630155284977,
+      "prompt": "a fortress that is a living machine rather than a built one. A vast armoured carapace of overlapping segmental plates stepping down the spine, a glowing furnace core burning amber inside an open ribcage of curved structural ribs, four long jointed legs at the corners like a crab's, a blunt head of fused armour plates at the front with one wide eye-slit, and a row of vents along the flanks breathing out hot vapour",
+      "subject": "a colossal living fortress of overlapping carapace plates with a glowing furnace core inside an open ribcage, standing on four long jointed legs",
+      "layout": {
+        "boxes": [
+          { "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0, "type": "obj", "desc": "BACKDROP" },
+          { "x": 0.0, "y": 0.72, "w": 1.0, "h": 0.28, "type": "obj", "desc": "the ground: cracked grey-brown earth and rusted rail lines running away from the camera, scattered rubble and broken masonry, flat dusty terrain lit evenly with no pool of light, no reflection, no bright corner" },
+          { "x": 0.14, "y": 0.16, "w": 0.72, "h": 0.6, "type": "obj", "desc": "SUBJECT" }
+        ],
+        "characterBoxes": ["3"]
+      }
+    },
+    {
+      "name": "03_spider_walker",
+      "seed": 907338125046,
+      "prompt": "a fortress carried on six long articulated spider legs. A low oval hull of chitinous dark shell slung between the legs, a domed core of overlapping shell plates on top, a cluster of tall thin chimneys venting steam, forward-curving ram prows on the leading legs, and an open underside to the hull where a nest of pale egg sacs is carried",
+      "subject": "a colossal fortress slung on six long articulated spider legs under a low oval chitinous hull, with a domed shell core and tall steam chimneys",
+      "layout": {
+        "boxes": [
+          { "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0, "type": "obj", "desc": "BACKDROP" },
+          { "x": 0.0, "y": 0.72, "w": 1.0, "h": 0.28, "type": "obj", "desc": "the ground: cracked grey-brown earth and rusted rail lines running away from the camera, scattered rubble and broken masonry, flat dusty terrain lit evenly with no pool of light, no reflection, no bright corner" },
+          { "x": 0.12, "y": 0.14, "w": 0.76, "h": 0.62, "type": "obj", "desc": "SUBJECT" }
+        ],
+        "characterBoxes": ["3"]
+      }
+    },
+    {
+      "name": "04_flying_hulk",
+      "seed": 245709863311,
+      "prompt": "a fortress that hovers above the ground on a cushion of air. A heavy slab-sided hull of dark riveted iron with three large ducted rotors set into the flanks, an underslung keel of hanging armour plates and chains, a railed bridge deck along the top with a wheelhouse at the front, and dust and loose debris blown outward beneath the hull where it holds itself just off the ground",
+      "subject": "a colossal hovering fortress with a slab-sided iron hull, three ducted rotors along the flanks and a railed bridge deck on top, held just off the ground",
+      "layout": {
+        "boxes": [
+          { "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0, "type": "obj", "desc": "BACKDROP" },
+          { "x": 0.0, "y": 0.72, "w": 1.0, "h": 0.28, "type": "obj", "desc": "the ground: cracked grey-brown earth and rusted rail lines running away from the camera, scattered rubble and broken masonry, flat dusty terrain lit evenly with no pool of light, no reflection, no bright corner" },
+          { "x": 0.12, "y": 0.16, "w": 0.76, "h": 0.58, "type": "obj", "desc": "SUBJECT" }
+        ],
+        "characterBoxes": ["3"]
+      }
+    },
+    {
+      "name": "05_foundry_crawler",
+      "seed": 772410963588,
+      "prompt": "a fortress built as a rolling foundry. A long low hull of black iron and riveted plate on six wide tracked bogies, a huge open furnace mouth glowing orange at the front with slag running down the lower plate, tall exhaust stacks along the spine, a rotating crane arm and a run of pipework along the back, and a collar of cooling stacks at the rear venting white steam",
+      "subject": "a colossal rolling foundry fortress on six wide tracked bogies, with a glowing furnace mouth at the front, tall exhaust stacks and a crane arm along the spine",
+      "layout": {
+        "boxes": [
+          { "x": 0.0, "y": 0.0, "w": 1.0, "h": 1.0, "type": "obj", "desc": "BACKDROP" },
+          { "x": 0.0, "y": 0.72, "w": 1.0, "h": 0.28, "type": "obj", "desc": "the ground: cracked grey-brown earth and rusted rail lines running away from the camera, scattered rubble and broken masonry, flat dusty terrain lit evenly with no pool of light, no reflection, no bright corner" },
+          { "x": 0.06, "y": 0.22, "w": 0.88, "h": 0.54, "type": "obj", "desc": "SUBJECT" }
+        ],
+        "characterBoxes": ["3"]
+      }
+    }
+  ]
+}
