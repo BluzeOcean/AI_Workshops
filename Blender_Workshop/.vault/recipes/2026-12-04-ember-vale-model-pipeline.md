@@ -121,9 +121,13 @@ named parts, so a new model is a new function plus a registry entry.
    the registry before building, so a partial build leaves a `.glb` containing *only* the subset.
    Build partials into a scratch directory (`-OutDir .verify/models`), never over the tracked
    assets.
-2. **The glTF exporter merges vertices.** A face-corner count in the report and an exported
-   vertex count in the `.glb` are different numbers for smooth-shaded geometry (112 corners
-   collapsed to 26 exported masked vertices on one test sphere). The validator therefore asserts
+2. **The glTF exporter merges *and splits* vertices.** A face-corner count in the report and an
+   exported vertex count in the `.glb` are different numbers for smooth-shaded geometry: on one
+   test sphere the report counted **112 masked corners**, the mesh had **26 unique vertices**
+   before the export, and the exported `.glb` held **47 masked vertices**. The exporter merges
+   vertices that share position, normal and colour, and splits corners whose *baked shades*
+   differ (the occlusion and gradient shading gives neighbouring corners different values), so
+   the count neither collapses nor grows by one rule. The validator therefore asserts
    *invariants* ("the mask survived", "the glb has no masked vertex the report does not know
    about"), not an exact match. Triangle counts stay exact — triangles are never merged.
 3. **A green pipeline is not a correct model.** The `glow` part of five models was built without
