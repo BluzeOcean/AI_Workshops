@@ -1,0 +1,16 @@
+{
+  "promptPrefix": "",
+  "prefix": "village_tex2",
+  "width": 512,
+  "height": 512,
+  "steps": 8,
+  "cfg": 2.5,
+  "negative": "text, lettering, watermark, signature, logo, perspective, horizon, sky, ground plane, objects, props, borders, frame, vignette, photograph, photorealistic, 3d render, heavy film grain, jpeg artifacts, faces, characters, buildings, sheep body, animal",
+  "styleSuffix": ". Seamless tileable material texture, flat orthographic close-up surface scan, even neutral diffuse lighting, no directional cast shadows, no perspective, no sky, no horizon, no objects, no text, no borders, no frame, hand-painted stylized game-art surface with soft painterly value variation and subtle wear, material texture for box projection, not a finished illustration",
+  "concepts": [
+    { "name": "wool_fleece", "seed": 201, "prompt": "dense wool felt sheep fleece surface, soft off-white with curled locks and shallow shadow between locks" },
+    { "name": "water_stylized", "seed": 202, "prompt": "stylized painted water surface, teal-green with soft horizontal ripple streaks and small whitecap flecks" },
+    { "name": "rust_orange_paint", "seed": 203, "prompt": "rusted orange painted steel panel surface with chipped paint edges, rust bloom patches and panel seam shadow" },
+    { "name": "dark_metal_paint", "seed": 204, "prompt": "dark charcoal painted metal panel surface with fine scratch marks, dust in the recesses and subtle panel seam shadow" }
+  ]
+}
