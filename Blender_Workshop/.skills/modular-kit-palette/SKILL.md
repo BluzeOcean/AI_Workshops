@@ -27,9 +27,28 @@ finished scene selects the whole prop; adding instances costs no new mesh data.
    `scripts/kit_helper.py`) does `src.copy()` — shared mesh data, linked
    instance — sets location/rotation/scale from the reference composition.
    Instance z must be `src.location.z * scale` so the base sits on ground.
-7. **Verify twice:** palette review (step 5) and a composition render compared
-   against the reference. Acceptance: clicking any instance selects the whole
-   prop, and object count stays flat as the scene grows.
+7. **Three camera angles, then a logic check.** Keep `SCENE_CAM` (hero),
+   `SCENE_CAM_B` (side, down the street from outside the building rows) and
+   `SCENE_CAM_C` (elevated 3/4 over the whole field). Render all three and run
+   the checks below from each angle, not just the hero:
+   - **Corridor clearance:** for every placed instance, compute the world bbox
+     from `o.matrix_world @ v.co` over `o.data.vertices` (never `bound_box` —
+     it is cached and lies after mesh edits). Flag anything whose bbox
+     intersects the road corridor (street half-width plus sidewalk margin)
+     below head height. Houses, stalls and crates belong on the sidewalks;
+     only road tiles, decals and street furniture may enter the corridor.
+   - **Orientation sanity:** linear props (curbs, rails, fences) must run along
+     the street axis, not across it.
+   - **No strays in the field:** every mesh object in open grass must be an
+     intentional instance; loose roof slabs or gable prisms lying on the ground
+     mean a join or a mesh relink went wrong.
+   - **Palette outside the field:** the spare-module grid and parked kit
+     sources must sit outside all three cameras' frustums; if a spare module is
+     visible in a town render, it is either a palette leak or an un-joined part.
+8. **Verify twice:** palette review (step 5) and the three-angle composition
+   renders compared against the reference. Acceptance: clicking any instance
+   selects the whole prop, object count stays flat as the scene grows, and the
+   logic check reports zero corridor violations and zero strays.
 
 ## Pitfalls
 - **Joining while the source sits on the palette grid bakes the palette offset
@@ -45,6 +64,15 @@ finished scene selects the whole prop; adding instances costs no new mesh data.
   color at street distance. Set mapping scale so features stay readable.
 - **Close gables with a triangular prism part** (triangle in Y-Z, thin in X) at
   each roof end; open roof ends read as holes from the street.
+- **Rebuilding a module does not update existing instances.** `src.copy()`
+  shares the mesh datablock at copy time; after a rebuild the source points at
+  a new datablock (`.001`-suffixed name collision) while instances keep the
+  stale one, so stray vertices survive in the scene while the palette looks
+  clean. After any module rebuild, relink: `o.data = src.data` for every
+  `pl_<mod>_*` instance. Verify by comparing `o.data.name` against the source.
+- **`o.bound_box` is cached.** After direct mesh edits it reports the old
+  bounds; compute world bboxes from vertices (`o.matrix_world @ v.co`) when a
+  logic check must be trusted.
 
 ## Entry point
 `scripts/kit_helper.py` (builders, gable, join-at-origin, inst) plus the

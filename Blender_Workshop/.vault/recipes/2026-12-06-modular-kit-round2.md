@@ -23,6 +23,25 @@ works, forge it as a skill. Reference:
 - Street cobble texture is procedural-tileable, not the reference's hand-painted
   irregular setts; acceptable at blockout fidelity.
 
+## Round 2b — user audit (three cameras + logic check)
+User screenshots from two extra viewport angles showed: houses crowding the
+street, curbs lying crosswise, and loose gable prisms in the field. Root causes
+and fixes:
+- **Stale mesh datablocks**: instances kept the pre-rebuild mesh (stray gable
+  verts at local y≈+50..95) while the palette showed clean rebuilt meshes.
+  Relinked all `pl_house_*` instances to `kit_<mod>.data` (8 instances).
+- **Curbs crosswise**: rotated all `pl_curb_*` instances 90° to run along the
+  street axis.
+- **Corridor**: vertex-based bbox check (bound_box is cached and lied) flagged
+  one house overhanging the street edge at (-4,48); nudged to (-6.5,48).
+  Final check: zero violations.
+- **Cameras**: added `SCENE_CAM_B` (side, (-30,-2,5.5)→(0,16,3)) and
+  `SCENE_CAM_C` (elevated 3/4, (26,-6,16)→(0,18,2)); three-angle renders
+  `render28_hero/side/top.png` all pass: corridor clear, no strays, palette
+  outside the field.
+Skill updated: three-camera gate + logic-check procedure + two new pitfalls
+(stale mesh relink, cached bound_box); `scripts/logic_check.py` added.
+
 ## Why the join-at-origin rule exists
 `bpy.ops.object.join()` bakes every selected object's WORLD transform into the
 active object's local space. Joining a new part while the module source sits on
