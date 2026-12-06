@@ -32,5 +32,13 @@ the changed skill folders, and bump the pinned commit in this file and the READM
 Never edit vendored folders in place — the tree is a rendering of the upstream pack, so an
 in-place fix is lost on the next update.
 
+**Consumption model (decided 2026-12-06):** vendored skills are **not pinned** into the
+Hermes profile. The user feeds `.skills/README.md` (or points the agent at it) at the start
+of a Blender task; the agent reads that index, then opens only the chosen `SKILL.md` and its
+`references/`. Rationale: 133 description lines in every session is idle cost; near-duplicate
+auto-discovery triggers mis-route; and pinning creates a second copy that drifts from this
+tree. Revisit only if per-task feeding becomes a bottleneck — then pin 2-3 entry points
+(`blender-director`, `reference-modeling`, `concept-target-visual-gate`), never the full set.
+
 **Applies when:** adding, updating, or pruning vendored skills; when an agent picks a
 modeling workflow for a reference-image task; when auditing `.skills/` provenance.
