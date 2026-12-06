@@ -1,0 +1,22 @@
+{
+  "promptPrefix": "",
+  "prefix": "village_tex",
+  "width": 512,
+  "height": 512,
+  "steps": 8,
+  "cfg": 2.5,
+  "negative": "text, lettering, watermark, signature, logo, perspective, horizon, sky, ground plane, objects, props, borders, frame, vignette, photograph, photorealistic, 3d render, heavy film grain, jpeg artifacts, faces, characters, buildings",
+  "styleSuffix": ". Seamless tileable material texture, flat orthographic close-up surface scan, even neutral diffuse lighting, no directional cast shadows, no perspective, no sky, no horizon, no objects, no text, no borders, no frame, hand-painted stylized game-art surface with soft painterly value variation and subtle wear, material texture for box projection, not a finished illustration",
+  "concepts": [
+    { "name": "wood_planks", "seed": 101, "prompt": "horizontal weathered wooden planks with plank seams, nail heads, grain streaks and warm brown paint wear" },
+    { "name": "timber_beam", "seed": 102, "prompt": "dark aged structural timber beam surface with wood grain, cracks and knots" },
+    { "name": "thatch", "seed": 103, "prompt": "dense dried straw thatch roof surface with layered straw bundles and warm tan-brown tones" },
+    { "name": "roof_shingle", "seed": 104, "prompt": "overlapping wooden roof shingles with weathered grain and moss in the seams" },
+    { "name": "stone_masonry", "seed": 105, "prompt": "rough-cut granite masonry blocks with mortar joints and warm grey stone" },
+    { "name": "cobblestone", "seed": 106, "prompt": "round cobblestone set stones with dark mortar seams and warm grey tones" },
+    { "name": "plaster_stucco", "seed": 107, "prompt": "aged lime plaster wall surface with fine cracks, patches and cream-beige tone" },
+    { "name": "pine_foliage", "seed": 108, "prompt": "dense conifer pine needle foliage surface, deep green with lighter tips" },
+    { "name": "grass_ground", "seed": 109, "prompt": "short grass and mossy ground surface, olive green with soil patches" },
+    { "name": "rock", "seed": 110, "prompt": "granite boulder rock surface, warm grey with mineral speckle and cracks" }
+  ]
+}
