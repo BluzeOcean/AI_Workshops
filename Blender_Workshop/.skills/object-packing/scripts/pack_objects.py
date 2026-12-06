@@ -94,5 +94,19 @@ else:
             ob.select_set(ob in objs)
         bpy.ops.object.join()
         active.name = friendly(k)
+
+    # origin fix: every packed prop's origin must sit at its geometry center,
+    # not at whatever origin the first component happened to have
+    ORIG_PAT = re.compile(
+        r"^(barrel_\d+|sheep_\d+|villager(_b)?_\d+|pine(_m)?_\d+|tree_b_\d+|"
+        r"fence_\d+|house|bridge|waterwheel|dock|cart|boat|mech)$")
+    for o in [x for x in bpy.data.objects
+              if x.type == 'MESH' and ORIG_PAT.match(x.name)]:
+        bpy.context.view_layer.objects.active = o
+        for ob in bpy.data.objects:
+            ob.select_set(ob is o)
+        bpy.ops.object.origin_set(type='ORIGIN_GEOMETRY', center='BOUNDS')
+    print("origins fixed:", sum(1 for x in bpy.data.objects
+                                if x.type == 'MESH' and ORIG_PAT.match(x.name)))
     print("packed; mesh objects now:",
           sum(1 for o in bpy.data.objects if o.type == 'MESH'))
