@@ -81,11 +81,18 @@ is wrong is worse than no skill, because agents trust it.
 
 ## Skills available now
 
-None yet. The tool layer (`tools/README.md`) has to exist before a skill can promise a
-command, and this workspace has not run a Blender task yet.
+133 vendored community skills (installed 2026-12-06, text-only per the no-media rule).
+Entry points first: `blender-director` routes tasks to the specialist skills,
+`reference-modeling` and `concept-target-visual-gate` are the reference-image workflows,
+and `blender` (MartinRapcan) is the robust-bpy-scripting base layer. Provenance (repo,
+pinned commit, license) lives in `.vault/decisions/2026-12-06-vendored-community-blender-skills.md`.
 
 Keep this table current as skills are forged:
 
 | Skill | What it covers |
 |---|---|
-| _(none yet)_ | |
+| `blender-director` (+93: `blender-modeler`, `hard-surface`, `prop-artist`, `sculpting`, `uv-workflow`, `export-pipeline`, style/genre packs) — arjun988/blender-skills@904f095 | MCP-driven production pipeline from blockout to engine export; the director routes a request to the specialist skills |
+| `blender-core` (+27: `blender-hardsurface-modeling`, `blender-retopology-uv`, `blender-pbr-materials`, `blender-character-rigging`, `blender-asset-qa`, …) — EL4CTEO/blender-skills@9e2c3aa | Tested full-pipeline skills, Blender 5.2 LTS+ verified on 5.3: modeling, UVs, PBR, baking, rigging, animation, export, QA |
+| `reference-modeling` (+4: `game-asset-modeling`, `game-animation`, `game-vfx`, `game-ui`) — colinurbs/claude-modeling-skills@cbdac4f | Model real-world objects from reference images behind numeric gates (dimension/silhouette-IoU/triangle budgets), SDF-molded parts, fresh-eyes critique loop |
+| `concept-target-visual-gate`, `blender-staged-scene-construction`, `blender-mcp-isolated-sessions`, `blender-rig-verification`, `voxel-diorama-blender` — oh-ashen-one/blender-agent-skills@e45ebb2 | Honest visual gating against a concept image; staged crash-survivable builds; isolated MCP sessions; analytic rig verification |
+| `blender` — MartinRapcan/blender-claude-skill@ae55304 | Robust headless bpy scripting: data API over ops, join vs boolean vs parent, PBR materials, lighting presets, 4.x→5.x gotchas |
