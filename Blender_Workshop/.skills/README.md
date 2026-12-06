@@ -81,7 +81,7 @@ is wrong is worse than no skill, because agents trust it.
 
 ## Skills available now
 
-**68 skills** (pruned 2026-12-06 from the 133 vendored; rules and full delete-list in
+**69 skills** (pruned 2026-12-06 from the 133 vendored; rules and full delete-list in
 `.vault/decisions/2026-12-06-skills-pruning.md`). Entry points: `blender-core` (router +
 5.x API rules), `reference-modeling` (gated reference-image workflow),
 `concept-target-visual-gate` (critique loop), `blender` (robust headless-bpy base),
@@ -97,7 +97,7 @@ Keep this table current as skills are forged:
 | Production prose guides | archviz, camera-cinematography, compositing, vfx-fx |
 | Art-direction flavors | anime-style, realistic-style, lowpoly-style, pixel-art-style, hand-painted-style, painterly-style, noir-style, isometric-style, hd-2d-style, minimalist-style, psx-horror-style, horror-style, indie-horror-aesthetics, liminal-space-style, frutiger-aero-style, visual-console-eras, neon-retrofuturism, stop-motion-craft-style, dark-gritty-mood, cozy-wholesome-mood |
 | World direction | apocalypse-worlds, biome-worlds, fantasy-worlds, historical-worlds, sci-fi-punk-worlds |
-| Scene hygiene (forged 2026-12-06) | object-packing |
+| Scene hygiene (forged 2026-12-06) | object-packing, modular-kit-palette |
 
 Caveats when using: some prose skills were written against other MCP servers and mention
 tool names we do not have (`get_objects_summary`, `get_screenshot_of_area_as_image`) — the
