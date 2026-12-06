@@ -81,18 +81,27 @@ is wrong is worse than no skill, because agents trust it.
 
 ## Skills available now
 
-133 vendored community skills (installed 2026-12-06, text-only per the no-media rule).
-Entry points first: `blender-director` routes tasks to the specialist skills,
-`reference-modeling` and `concept-target-visual-gate` are the reference-image workflows,
-and `blender` (MartinRapcan) is the robust-bpy-scripting base layer. Provenance (repo,
-pinned commit, license) lives in `.vault/decisions/2026-12-06-vendored-community-blender-skills.md`.
+**67 skills** (pruned 2026-12-06 from the 133 vendored; rules and full delete-list in
+`.vault/decisions/2026-12-06-skills-pruning.md`). Entry points: `blender-core` (router +
+5.x API rules), `reference-modeling` (gated reference-image workflow),
+`concept-target-visual-gate` (critique loop), `blender` (robust headless-bpy base),
+`game-asset-modeling` (game-pipeline driver).
 
 Keep this table current as skills are forged:
 
-| Skill | What it covers |
+| Family | Skills |
 |---|---|
-| `blender-director` (+93: `blender-modeler`, `hard-surface`, `prop-artist`, `sculpting`, `uv-workflow`, `export-pipeline`, style/genre packs) — arjun988/blender-skills@904f095 | MCP-driven production pipeline from blockout to engine export; the director routes a request to the specialist skills |
-| `blender-core` (+27: `blender-hardsurface-modeling`, `blender-retopology-uv`, `blender-pbr-materials`, `blender-character-rigging`, `blender-asset-qa`, …) — EL4CTEO/blender-skills@9e2c3aa | Tested full-pipeline skills, Blender 5.2 LTS+ verified on 5.3: modeling, UVs, PBR, baking, rigging, animation, export, QA |
-| `reference-modeling` (+4: `game-asset-modeling`, `game-animation`, `game-vfx`, `game-ui`) — colinurbs/claude-modeling-skills@cbdac4f | Model real-world objects from reference images behind numeric gates (dimension/silhouette-IoU/triangle budgets), SDF-molded parts, fresh-eyes critique loop |
-| `concept-target-visual-gate`, `blender-staged-scene-construction`, `blender-mcp-isolated-sessions`, `blender-rig-verification`, `voxel-diorama-blender` — oh-ashen-one/blender-agent-skills@e45ebb2 | Honest visual gating against a concept image; staged crash-survivable builds; isolated MCP sessions; analytic rig verification |
-| `blender` — MartinRapcan/blender-claude-skill@ae55304 | Robust headless bpy scripting: data API over ops, join vs boolean vs parent, PBR materials, lighting presets, 4.x→5.x gotchas |
+| EL4CTEO — script-backed, tested on Blender 5.2/5.3 | blender-core, blender-scene-setup, blender-hardsurface-modeling, blender-sculpting, blender-retopology-uv, blender-pbr-materials, blender-texturing, blender-texture-baking, blender-geometry-nodes, blender-character-rigging, blender-facial-shapekeys, blender-animation, blender-clothing, blender-hair-grooming, blender-game-optimization, blender-export-pipelines, blender-rendering, blender-lighting-lookdev, blender-stylized-npr, blender-environment-kits, blender-video-editing, blender-simulation, blender-time-of-day, blender-weather-fx, blender-addon-development, blender-pipeline-automation, blender-asset-qa, blender-workflow-recipes |
+| Gated modeling + critique (colinurbs, oh-ashen) | reference-modeling, game-asset-modeling, game-animation, game-ui, concept-target-visual-gate, blender-staged-scene-construction, blender-mcp-isolated-sessions, blender-rig-verification, voxel-diorama-blender |
+| Scripting base | blender (MartinRapcan: data-API-first bpy, join/boolean/parent rules, materials, lighting) |
+| Production prose guides | archviz, camera-cinematography, compositing, vfx-fx |
+| Art-direction flavors | anime-style, realistic-style, lowpoly-style, pixel-art-style, hand-painted-style, painterly-style, noir-style, isometric-style, hd-2d-style, minimalist-style, psx-horror-style, horror-style, indie-horror-aesthetics, liminal-space-style, frutiger-aero-style, visual-console-eras, neon-retrofuturism, stop-motion-craft-style, dark-gritty-mood, cozy-wholesome-mood |
+| World direction | apocalypse-worlds, biome-worlds, fantasy-worlds, historical-worlds, sci-fi-punk-worlds |
+
+Caveats when using: some prose skills were written against other MCP servers and mention
+tool names we do not have (`get_objects_summary`, `get_screenshot_of_area_as_image`) — the
+DSH bridge offers `execute_code`, `get_scene_info`, `get_object_info`,
+`get_viewport_screenshot`, `get_selection`, `get_collections`, `get_addon_info`, `ping`;
+substitute accordingly. `game-asset-modeling`/`game-ui` use `fcntl` in lock helpers only
+(unix); their main flows work on Windows. `game-vfx` was deleted: top-level `import fcntl`
+breaks on import here.
